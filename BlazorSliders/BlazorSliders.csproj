@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net5.0</TargetFramework>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <Authors>Carl Franklin</Authors>
     <Company></Company>
     <PackageId></PackageId>
@@ -13,6 +13,7 @@
     <RepositoryUrl>https://github.com/carlfranklin/BlazorSliders/</RepositoryUrl>
     <RepositoryType>GitHub Public</RepositoryType>
 	<PackageIcon>icon.png</PackageIcon>
+	<PackageIconUrl />
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,7 +28,13 @@
     <Content Update="wwwroot\Sliders.js">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-	<None Include="$(SolutionDir)icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\icon.png">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
   </ItemGroup>
 
 </Project>

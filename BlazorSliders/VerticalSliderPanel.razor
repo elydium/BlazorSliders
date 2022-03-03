@@ -1,7 +1,7 @@
 ﻿@inherits SliderPanelBase
 @inject SliderInterop jsInterop
 
-<div id="@LeftPanelId" class="noselect"
+<div id="@LeftPanelId" class="noselect" 
      style="@LeftStyleString
     position:absolute;
     overflow:auto;
@@ -14,8 +14,11 @@
     </CascadingValue>
 </div>
 
-<div id="@SliderId"
+<div id="@SliderId" class="@VerticalSliderCss"
      style="background-color: lightgray;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=');
+    background-repeat: no-repeat;
+    background-position: 50%;
     cursor: e-resize;
     width: @SliderWidthPx;
     position: absolute;
@@ -25,7 +28,8 @@
 </div>
 
 <div id="@RightPanelId" class="noselect"
-     style="@RightStyleString position:absolute;
+     style="@RightStyleString 
+    position:absolute;
     overflow:auto;
     top:0px;
     left:@RightPanelLeftPx;

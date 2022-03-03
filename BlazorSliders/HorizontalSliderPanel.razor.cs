@@ -1,8 +1,4 @@
 ﻿using Microsoft.AspNetCore.Components;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Microsoft.JSInterop;
 
@@ -80,6 +76,12 @@ namespace BlazorSliders
         [Parameter]
         public int MinimumBottomPanelHeight { get; set; } = 200;
 
+        [Parameter]
+        public string HorizontalSliderCss { get; set; } = "";
+
+        [Parameter]
+        public EventCallback OnMouseUp { get; set; }
+
         protected string TopPanelHeightPx { get { return topPanelHeight.ToString() + "px"; } }
         protected string BottomPanelHeightPx { get { return BottomPanelHeight.ToString() + "px"; } }
         protected string BottomPanelTopPx { get { return (topPanelHeight + SliderHeight).ToString() + "px"; } }
@@ -110,6 +112,7 @@ namespace BlazorSliders
         [JSInvokable]
         public async Task MouseUp(int X, int Y)
         {
+            await OnMouseUp.InvokeAsync();
             await InvokeAsync(StateHasChanged);
         }
 

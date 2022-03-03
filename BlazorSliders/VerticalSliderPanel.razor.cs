@@ -1,8 +1,4 @@
 ﻿using Microsoft.AspNetCore.Components;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Microsoft.JSInterop;
 
@@ -59,7 +55,6 @@ namespace BlazorSliders
         [Parameter]
         public int SliderWidth { get; set; } = 5;
 
-
         [Parameter]
         public int LeftPanelStartingWidth
         {
@@ -90,6 +85,12 @@ namespace BlazorSliders
 
         [Parameter]
         public int MinimumRightPanelWidth { get; set; } = 200;
+
+        [Parameter]
+        public string VerticalSliderCss { get; set; } = "";
+
+        [Parameter]
+        public EventCallback OnMouseUp { get; set; }
 
         protected string LeftPanelWidthPx { get { return leftPanelWidth.ToString() + "px"; } }
         protected string RightPanelWidthPx { get { return RightPanelWidth.ToString() + "px"; } }
@@ -123,6 +124,7 @@ namespace BlazorSliders
         [JSInvokable]
         public async Task MouseUp(int X, int Y)
         {
+            await OnMouseUp.InvokeAsync();
             await InvokeAsync(StateHasChanged);
         }
 
